@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "campaigns": 200,
+  "bootstrap_samples": 10000,
+  "excluded_elements": ["Pb", "Cd"],
+  "target": 1.5,
+  "tolerance": 0.2,
+  "initial": 5,
+  "additional": 10,
+  "baseline_length": 0.35,
+  "length_scales": [0.20, 0.35, 0.70],
+  "prior_std": 2.0,
+  "noise_std": 0.2
+}
