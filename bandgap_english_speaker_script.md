@@ -4,7 +4,7 @@ Read this separately from the submitted slide PDF. Estimated delivery time is ab
 
 ## Slide 1 — Screening question
 
-Suppose we have already measured five materials, but we only have enough time to measure ten more. We want to find materials with band gaps between 1.3 and 1.7 electron volts. My question is whether Bayesian optimization can find more materials in that window than random search within those ten additional measurements. I expected it to find more matches because related compositions might provide information about one another.
+Suppose we have already measured five materials, but we only have enough time to measure ten more. Every measurement uses one of those ten slots. My question is how many more materials between 1.3 and 1.7 electron volts, if any, Bayesian optimization can find in those ten measurements compared with random search. I expected an advantage because related compositions might provide information about one another.
 
 The bars show how I built the candidate pool. The oracle is the Matbench Experimental Band Gap dataset from the course, accessed through Matminer. It contains 4,604 compositions and experimental band gaps. I used the composition to remove candidates containing lead or cadmium, leaving 4,178. Of those, 241 are in the target window. The last count is for analysis. The policies are not given that list.
 
@@ -32,7 +32,7 @@ At fifteen total queries, or ten additional measurements, the reference Bayesian
 
 ## Slide 5 — Number of matches
 
-This graph keeps the same horizontal axis. The vertical axis now shows the mean number of new matches. After ten additional queries, random search found about zero point four eight per run, and Bayesian search found about one point nine four. The difference was about one point four six more matches per run. The paired confidence interval was approximately one point sixteen to one point seven seven more matches. The intervals reflect changes across starting orders in this pool.
+This graph keeps the same horizontal axis. The vertical axis now shows the mean number of new matches. After ten additional queries, random search found about zero point four eight per run, and Bayesian search found about one point nine four. The difference was about one point four six more matches per run. The paired confidence interval was approximately one point sixteen to one point seven seven more matches. The intervals reflect changes across starting orders in this pool. The theoretical random expectation, averaged over random starts, is about zero point five eight. The reported difference uses the 200 paired runs.
 
 ## Slide 6 — Best-so-far error
 
@@ -42,7 +42,7 @@ The vertical axis now shows the mean smallest absolute difference from the targe
 
 This is campaign fourteen, the first paired run where random search found a new match and the reference Bayesian search found none. The horizontal axis is the additional query number. The vertical axis is band gap, and the gray region is the qualifying window. Random search reached its lower boundary on the first additional query. Bayesian search returned ten measured gaps at or below half an electron volt.
 
-The Bayesian predictions also stayed below the window. Even so, their uncertainty gave these candidates some estimated chance of success. Seven of the ten Bayesian picks contained bismuth. This run shows how the acquisition rule can keep returning to a similar low-gap set instead of finding a match. It is a single example of failure, not an explanation for every unsuccessful run.
+The crosses are the Bayesian predicted means. The error bars extend one predictive standard deviation in each direction. Although all the means were below the window, the upper bars reached into or beyond it. The model therefore assigned some probability to a match. Seven of the ten Bayesian picks contained bismuth. Here, the rule kept returning to a similar low-gap set. Other runs could fail for different reasons.
 
 ## Slide 8 — Sensitivity
 

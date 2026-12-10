@@ -14,6 +14,8 @@ from scipy.spatial.distance import cdist
 from scipy.special import ndtr
 
 ROOT = Path(__file__).resolve().parents[1]
+RANDOM_COLOR = "#173448"
+BAYESIAN_COLOR = "#087C7B"
 
 
 class Oracle:
@@ -93,11 +95,13 @@ def save_curves(metrics, bootstrap, initial):
         FigureCanvasAgg(figure)
         axes = figure.subplots()
         steps = np.arange(first, first + random.shape[1])
-        for method, values in (("Random", random), ("Bayesian", bayesian)):
+        for method, values, color in (
+            ("Random", random, RANDOM_COLOR), ("Bayesian", bayesian, BAYESIAN_COLOR)
+        ):
             mean = values.mean(axis=0)
             low, high = np.quantile(values[bootstrap].mean(axis=1), [0.025, 0.975], axis=0)
-            axes.plot(steps, mean, marker="o", label=method)
-            axes.fill_between(steps, low, high, alpha=0.18)
+            axes.plot(steps, mean, marker="o", color=color, label=method)
+            axes.fill_between(steps, low, high, color=color, alpha=0.18)
             rows.extend(zip([name] * len(steps), [method] * len(steps), steps, mean, low, high))
         axes.set(xlabel="Total queries (including initial measurements)", ylabel=label,
                  xticks=np.arange(1, steps[-1] + 1))
@@ -127,9 +131,11 @@ def save_failure(trace, formulas, campaign, order, random_values, initial, targe
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     axis.axhspan(target - tolerance, target + tolerance, color="0.86", label="Target window")
-    axis.plot(steps, failure["measured_eV"], "o-", label="Bayesian measured")
-    axis.plot(steps, failure["predicted_eV"], "x--", label="Bayesian prediction")
-    axis.plot(steps, failure["random_measured_eV"], "s:", label="Random measured")
+    axis.plot(steps, failure["measured_eV"], "o-", color=BAYESIAN_COLOR, label="Bayesian measured")
+    axis.errorbar(steps, failure["predicted_eV"], yerr=failure["predicted_std_eV"],
+                  fmt="x--", capsize=4, alpha=.72, color=BAYESIAN_COLOR,
+                  label="Bayesian prediction ± 1 SD")
+    axis.plot(steps, failure["random_measured_eV"], "s:", color=RANDOM_COLOR, label="Random measured")
     axis.set(xlabel="Additional query", ylabel="Band gap (eV)", xticks=steps)
     axis.grid(alpha=.2)
     axis.legend(ncols=2)
