@@ -2,6 +2,14 @@
 
 This final project replays Bayesian optimization and random search on the course's Matbench experimental band-gap sample. The search pool contains 4,178 Pb/Cd-free compositions. The target window is 1.3–1.7 eV.
 
+## Final submission materials
+
+- [Submission slides (PDF)](final_20241388_bandgap.pdf)
+- [Editable presentation (PowerPoint)](final_20241388_bandgap.pptx)
+- [English presentation script](final_20241388_bandgap_english_script.docx)
+- [Korean study guide](final_20241388_bandgap_study_guide.docx)
+- [Rubric evidence](RUBRIC.md) and [150-query results](results/bandgap_budget150_summary.csv)
+
 ## Reproduce the analysis from a clean checkout
 
 Run these commands from the repository root with Miniforge or Conda installed. If a `mi` environment already exists, use `conda env update -n mi -f environment.yml` in place of the create command.
