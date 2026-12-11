@@ -67,12 +67,16 @@ def slides():
     axis.set(xlabel="Compositions", xlim=(0, 5300))
     yield canvas
 
-    canvas, axis = single("Both methods start with the same five samples.")
-    axis.barh(["Random", "Bayesian"], [5, 5], color="#bdcad2", label="Shared initial measurements")
-    axis.barh(["Random", "Bayesian"], [145, 145], left=5, color="#e0efeb", label="Additional measurements")
-    for step in (15, 50, 150):
-        axis.axvline(step, linestyle=":", color=NAVY)
-    axis.set(xlabel="Total queries per run", xticks=[0, 5, 15, 50, 100, 150], xlim=(0, 153))
+    canvas, axis = single("Both methods share five initial queries at every budget.")
+    budgets = [15, 50, 150]
+    labels = [f"{total} total" for total in budgets]
+    axis.barh(labels, [5] * len(budgets), color=NAVY, label="Shared start", height=.50)
+    extra = axis.barh(labels, [total - 5 for total in budgets], left=5, color="#9bd0c6",
+                      label="Additional queries", height=.50)
+    axis.bar_label(extra, labels=[f"+{total - 5}" for total in budgets], padding=7)
+    axis.axvline(5, linestyle=":", color=NAVY, linewidth=1)
+    axis.invert_yaxis()
+    axis.set(xlabel="Total queries per method", xticks=[0, 15, 50, 100, 150], xlim=(0, 163))
     axis.legend(loc="upper center", bbox_to_anchor=(.5, 1.14), ncols=2)
     yield canvas
 
