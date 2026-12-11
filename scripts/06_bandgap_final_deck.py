@@ -142,7 +142,7 @@ def slides():
     axis.grid(alpha=.2)
     yield canvas
 
-    canvas, axes = panels("At 150 queries, Bayesian search finds more matches on average.")
+    canvas, axes = panels("Bayesian finds more matches, but random more often finds one.")
     checkpoint_plot(axes[0], budget, "success_probability", "success_ci_low", "success_ci_high", [150])
     checkpoint_plot(axes[1], budget, "mean_new_matches", "matches_ci_low", "matches_ci_high", [150])
     axes[0].set(ylabel="Runs with a new match", ylim=(0, 1.08))

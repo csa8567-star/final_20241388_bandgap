@@ -4,7 +4,7 @@ Target delivery time is **9:35**, leaving 25 seconds before the 10-minute cutoff
 
 ## Slide 1 · 0:00–0:55 · Screening question
 
-With thousands of possible materials and ten measurements left, how many more matches can Bayesian optimization find than random search? A match has a band gap between 1.3 and 1.7 electron volts. Each measurement uses one slot. I expected Bayesian search to help because a measurement can inform predictions about related compositions.
+Solar absorber screening starts with a suitable band gap. Each query represents the cost of synthesizing and measuring one material. With ten extra queries, how many more candidates between 1.3 and 1.7 electron volts can Bayesian optimization find than random search? I expected an advantage because related compositions might provide information about one another.
 
 The bars show the pool. The course sample is Matbench Experimental Band Gap, accessed through Matminer. It contains 4,604 compositions. Excluding compounds with lead or cadmium left 4,178 candidates. Of those, 241 qualify. That last count describes the dataset. The search policies never receive the list of qualifying candidates.
 
@@ -16,11 +16,11 @@ I generated 200 paired starting orders with seed 42. Both methods use the same p
 
 ## Slide 3 · 2:00–3:40 · Model and candidate selection
 
-I represented compounds using elemental atom fractions. For silicon dioxide, for example, silicon accounts for one third of the atoms and oxygen accounts for two thirds. This preserves composition ratios and uses only information supplied before measurement. A Gaussian process uses similarity in these fractions to make a prediction and estimate the uncertainty of a new measurement. The predictive standard deviation describes how widely that measurement could vary under the model.
+I used elemental atom fractions to preserve composition ratios using the information available before measurement. For silicon dioxide, that is one third silicon and two thirds oxygen. I chose a Gaussian process because it gives predictions and uncertainty from a small set of measurements. It uses composition similarity, and its predictive standard deviation shows how widely a new measurement could vary under the model.
 
-I kept the kernel length scale fixed at point three five. It controls how quickly the relationship weakens as compositions differ. With only five starting measurements, I chose to keep it fixed and check two alternatives. The prior standard deviation was two electron volts and the observation-noise standard deviation was point two. I did not fit these hyperparameters. The posterior predictions still update after each query.
+I fixed the kernel length scale at point three five. It controls how quickly the relationship weakens as compositions differ. With only five starting measurements, I kept it fixed and checked two alternatives. I also fixed the prior standard deviation at two electron volts and the observation-noise standard deviation at point two. These hyperparameters were set, with no fitting step.
 
-The curves illustrate two possible predictions. The horizontal axis is band gap, and the shaded area is the predicted probability of landing in the target window. We choose the largest shaded probability because any in-window candidate counts. Uncertainty can give a candidate with an off-target mean a chance. The rule has no separate bonus for gathering information, so it can repeatedly choose related candidates.
+The horizontal axis is band gap. The shaded area is the predicted probability of landing in the target window. I choose the largest area because any in-window candidate counts. Uncertainty can give a candidate with an off-target mean a chance. I used no separate exploration bonus, so the rule can repeatedly choose related candidates.
 
 ## Slide 4 · 3:40–4:30 · The original 15-query result
 
@@ -44,13 +44,13 @@ At 50 queries, random found at least one in 97 percent of runs, versus 87 percen
 
 Here is campaign fourteen. The horizontal axis counts the additional queries. The vertical axis is band gap, and the gray band is the target window. Squares are random measurements. Circles are Bayesian measurements. Crosses and error bars show Bayesian predictions plus or minus one predictive standard deviation.
 
-Random found a match on its first extra query. All ten Bayesian measurements were at or below half an electron volt. Their predicted means stayed below the window, but the uncertainty extended into it or beyond. Seven measured picks contained bismuth. The policy still assigned these candidates a chance of success and kept selecting them despite low measured values.
+Random found a match on its first extra query. All ten Bayesian measurements were at or below half an electron volt, and nine were below the predicted mean. My explanation is that predictive standard deviations of about 0.8 to 1.5 electron volts were wide compared with the 0.4-electron-volt window. Even with low predicted means, the model assigned these candidates about a nine to eleven percent chance of a match. That explains how they stayed competitive under the selection rule in this run.
 
 ## Slide 8 · 7:25–8:15 · Families of misses
 
 The horizontal axis counts how many of the 26 Bayesian runs with zero new matches by query 50 selected each composition shown. Five of those runs already had a match among the first five. The other 21 had no match even counting the start.
 
-For example, the first formula appeared in nineteen of the 26 runs. This recurrence is across independent starting orders. Each run queries any one candidate only once. The logs illustrate where the algorithm spent measurements. They do not establish that these compositions caused the misses.
+The first formula appeared in nineteen of the 26 runs. The logs show where the algorithm spent measurements. Whether these compositions drove the misses remains open.
 
 ## Slide 9 · 8:15–8:45 · Reproduction
 
@@ -60,4 +60,4 @@ The lines are the earlier mean counts. The open markers show the checkpoints in 
 
 My expectation held for mean discovery count. At longer budgets, random search more often found at least one match. The intervals reflect changing starting orders within a fixed dataset. An observed 200 out of 200 is not a guarantee for new data. Composition fractions also omit crystal structure, so I would test an independent candidate pool before using these numbers to plan real experiments.
 
-In this Matbench pool, Bayesian search found more target-gap materials on average, while random search more often found at least one at the 50- and 150-query budgets.
+In this Matbench pool, Bayesian search found about one and a half more matches in ten extra measurements and kept finding more at longer budgets, where random more often found at least one.
