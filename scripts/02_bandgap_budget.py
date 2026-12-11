@@ -31,20 +31,27 @@ class Oracle:
         return label
 
 
-def prepare_candidates(config):
-    data = load_dataset("matbench_expt_gap", data_home=str(ROOT / "data/raw"))
-    if data.shape != (4604, 2) or list(data.columns) != ["composition", "gap expt"]:
-        raise ValueError("Unexpected Matbench dataset schema")
-    compositions = data["composition"].map(Composition)
-    excluded = set(config["excluded_elements"])
+def composition_features(formulas, excluded_elements):
+    compositions = formulas.map(Composition)
+    excluded = set(excluded_elements)
     allowed = compositions.map(lambda composition: excluded.isdisjoint(composition.get_el_amt_dict()))
     fractions = pd.DataFrame([
         composition.fractional_composition.get_el_amt_dict()
         for composition in compositions[allowed]
     ]).fillna(0).sort_index(axis=1).to_numpy()
+    if not np.allclose(fractions.sum(axis=1), 1):
+        raise ValueError("Invalid fractions")
+    return fractions, allowed
+
+
+def prepare_candidates(config):
+    data = load_dataset("matbench_expt_gap", data_home=str(ROOT / "data/raw"))
+    if data.shape != (4604, 2) or list(data.columns) != ["composition", "gap expt"]:
+        raise ValueError("Unexpected Matbench dataset schema")
+    fractions, allowed = composition_features(data["composition"], config["excluded_elements"])
     labels = data.loc[allowed, "gap expt"].to_numpy()
-    if not np.allclose(fractions.sum(axis=1), 1) or not np.isfinite(labels).all():
-        raise ValueError("Invalid fractions or bandgaps")
+    if not np.isfinite(labels).all():
+        raise ValueError("Invalid bandgaps")
     return fractions, labels, data.loc[allowed, "composition"].to_numpy()
 
 
