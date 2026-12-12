@@ -21,7 +21,6 @@ export OPENBLAS_NUM_THREADS=1
 python scripts/00_load.py
 python -m unittest discover -s tests -v
 python scripts/02_bandgap_budget.py
-python scripts/03_bandgap_slides.py
 ```
 
 The first data load uses Matminer's public dataset download and requires network access. A previously downloaded course copy can also be placed at `data/raw/matbench_expt_gap.json.gz`. No API key is required. The smoke test verifies 4,604 rows, the two specified columns, and produces the histogram. The campaign prints the eligible pool size and checks that the two policies have identical initial measurements. The unit tests check query budgets, duplicate rejection, and that labels are fetched individually through the query interface.
@@ -33,8 +32,6 @@ The first data load uses Matminer's public dataset download and requires network
 - `results/bandgap_budget_summary.csv` contains point estimates, across-run standard deviations and paired confidence intervals.
 - `results/bandgap_curves.csv` contains curve estimates and pointwise bootstrap intervals.
 - `results/bandgap_failure.csv` records the first paired run where the reference Bayesian policy found no new match and random search found at least one.
-- `bandgap_final_slides.pdf` is the English slide deck.
-- `bandgap_english_speaker_script.md` contains the separate English narration for recording and presenting.
 
 Expected reference results at length scale 0.35 are 38.5% versus 65.0% for at least one new match, and 0.480 versus 1.935 mean new matches (random versus Bayesian). Rounded figures can vary slightly with numerical platform. Compare a rerun against the tracked reference CSV and the reported paired intervals.
 
@@ -69,4 +66,4 @@ After producing the reference, 50-query, and 150-query results, run:
 
     python scripts/06_bandgap_final_deck.py
 
-This builds the English submission PDF. To regenerate the optional PowerPoint, install python-pptx in the authoring environment and run the same command with the `--pptx` flag. Use the separate English script for rehearsal and recording. The Korean study guide explains the analysis and provides practice questions.
+This builds the English submission PDF at `final_20241388_bandgap.pdf`. To regenerate the optional PowerPoint, install python-pptx in the authoring environment and run the same command with the `--pptx` flag. Use the separate English script for rehearsal and recording. The Korean study guide explains the analysis and provides practice questions.

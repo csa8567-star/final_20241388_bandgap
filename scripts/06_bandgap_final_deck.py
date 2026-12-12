@@ -166,7 +166,7 @@ def main():
         deck = Presentation()
         deck.slide_width, deck.slide_height = Inches(12), Inches(6.75)
 
-    with PdfPages(ROOT / "bandgap_final_150_slides.pdf") as pdf:
+    with PdfPages(ROOT / "final_20241388_bandgap.pdf") as pdf:
         for canvas in slides():
             title = canvas.texts[0]
             canvas.canvas.draw()
@@ -190,7 +190,7 @@ def main():
                 paragraph.font.bold = True
                 paragraph.font.color.rgb = RGBColor.from_string(NAVY[1:])
     if deck is not None:
-        deck.save(ROOT / "bandgap_final_150_presentation.pptx")
+        deck.save(ROOT / "final_20241388_bandgap.pptx")
 
 
 if __name__ == "__main__":
